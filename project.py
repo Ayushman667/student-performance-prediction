@@ -50,11 +50,11 @@ class MyLinearRegression:
         X = (X - self.mean) / self.std
         return X @ self.w + self.b
 
-Study_hours = np.random.rand(500000,1) * 15
-attendance = np.random.rand(500000,1) * 50 + 50
-sleep = np.random.rand(500000,1) * 6 + 4
-assignment_completion = np.random.rand(500000,1) * 100
-coding_practice = np.random.rand(500000,1) * 5 + 5
+Study_hours = np.random.rand(5000,1) * 15
+attendance = np.random.rand(5000,1) * 50 + 50
+sleep = np.random.rand(5000,1) * 6 + 4
+assignment_completion = np.random.rand(5000,1) * 100
+coding_practice = np.random.rand(5000,1) * 5 + 5
 
 X = np.hstack(
     [Study_hours, attendance, sleep, assignment_completion, coding_practice]
@@ -64,7 +64,7 @@ true_w = np.array([[2], [0.5], [2.5], [0.2], [2]])
 
 true_b = -45
 
-noise = np.random.rand(500000,1) - 0.5
+noise = np.random.rand(5000,1) - 0.5
 
 y = X @ true_w + true_b + noise
 
